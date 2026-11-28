@@ -10,8 +10,8 @@ Last reviewed: 2026-11-28 · commit `d62a22b`
 flowchart LR
   AUTHOR["owner commits content/roadmaps/*.mdx"] --> MAIN["push main"]
   MAIN --> CI["GitHub Actions CI (lint, typecheck, tests, build, security scan) ไม่ได้สั่ง deploy"]
-  MAIN -.->|"push ไม่ deploy (Git link ชี้ repo เก่า)"| NODEPLOY["ไม่มี deploy อัตโนมัติ"]
-  OWNERCLI["owner สั่ง Vercel CLI deploy เอง [ต้องยืนยัน]"] --> PROD["production roadmaps.bookchaowalit.com"]
+  MAIN -.->|"แยกจาก CI (Vercel Git ไม่ผ่าน CI)"| VGIT["Vercel Git link deploy push ไป main (ตรวจ 2026-11-28): production = d62a22b, main HEAD e19694a นำหน้าเฉพาะ docs/"]
+  VGIT --> PROD["production roadmaps.bookchaowalit.com"]
   VISITOR["ผู้เยี่ยมชม"] --> HOME["/ : การ์ดทุก roadmap (prerender ตอน build)"]
   VISITOR --> LIST["/roadmaps?q=&level= : ค้นหา + chip ระดับ (อ่านไฟล์ทุก request)"]
   VISITOR --> DETAIL["/roadmaps/slug : prebuilt ตอน build, slug อื่น = 404"]
@@ -48,8 +48,8 @@ Sources: `PRODUCT.md` (owner action D9: reconnect Vercel Git to this repository)
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | deploy ด้วย Vercel CLI, Git link ชี้ repo เก่า, commit L2 (MCP จริง, Sentry) อาจยังไม่ขึ้น production → เชื่อม Vercel Git กับ repo นี้ | decide | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9) [ต้องยืนยัน: สถานะปัจจุบัน] |
+| G1 | deploy ด้วย Vercel CLI, Git link ชี้ repo เก่า, commit L2 (MCP จริง, Sentry) อาจยังไม่ขึ้น production → เชื่อม Vercel Git กับ repo นี้ | done | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9); Vercel API 2026-11-28: project `bookchaowalit-roadmaps-frontend` Git link → `bookchaowalit-website/devtools-roadmaps-web`, production branch `main` |
 
 ## Open questions
 
-- Vercel Git link ของโปรเจกต์ `bookchaowalit-roadmaps-frontend` ชี้ repo นี้แล้วหรือยัง (PRODUCT.md เขียนไว้ ณ 2026-10-23)
+- ไม่มีคำถามค้างเรื่อง Vercel Git link: ตรวจผ่าน Vercel API แล้ว 2026-11-28 (ดู G1)

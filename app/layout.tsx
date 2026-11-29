@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { SITE } from "@/components/roadmap-views";
 import "./globals.css";
+import { socialCard } from "../lib/social-card";
 
 // The font variable sits on <html>: the Reader shell tokens live on :root and read it from there.
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 const description = "Authored career learning roadmaps: prerequisites and every stage in order.";
+
+const SOCIAL_CARD = socialCard(SITE);
 
 export const metadata: Metadata = {
   title: { default: "Roadmaps | Bookchaowalit", template: "%s | Roadmaps" },
@@ -14,7 +17,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   alternates: { canonical: "/" },
   authors: [{ name: "Bookchaowalit", url: "https://bookchaowalit.com" }],
-  openGraph: { type: "website", title: "Roadmaps | Bookchaowalit", description, siteName: "Bookchaowalit" },
+  openGraph: { type: "website", title: "Roadmaps | Bookchaowalit", description, siteName: "Bookchaowalit", ...SOCIAL_CARD.openGraph },
+  twitter: SOCIAL_CARD.twitter,
   robots: { index: true, follow: true },
 };
 

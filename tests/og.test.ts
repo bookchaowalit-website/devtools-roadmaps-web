@@ -32,3 +32,14 @@ describe("social card", () => {
     expect(metadata.twitter).not.toHaveProperty("description");
   });
 });
+
+describe("roadmap page share card", () => {
+  it("shares the roadmap's own title with the image card", async () => {
+    const { generateMetadata } = await import("../app/roadmaps/[slug]/page");
+    const { getAllRoadmaps } = await import("../lib/mdx");
+    const [roadmap] = await getAllRoadmaps();
+    const meta = await generateMetadata({ params: Promise.resolve({ slug: roadmap.slug }) });
+    expect(meta.openGraph).toMatchObject({ title: roadmap.title, images: [{ url: "/og.png", width: 1200, height: 630 }] });
+    expect(meta.twitter).toMatchObject({ card: "summary_large_image", title: roadmap.title, images: [{ url: "/og.png" }] });
+  });
+});

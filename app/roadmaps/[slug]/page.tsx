@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { socialCard } from "../../../lib/social-card";
 import { notFound } from "next/navigation";
-import { DetailView, splitBody } from "@/components/roadmap-views";
+import { DetailView, SITE, splitBody } from "@/components/roadmap-views";
 import { getAllRoadmaps, getRoadmapBySlug } from "@/lib/mdx";
 
 // Every roadmap is prebuilt; any other slug is a 404 without touching the file system.
@@ -14,10 +15,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const roadmap = await getRoadmapBySlug((await params).slug);
   if (!roadmap) return {};
+  const description = splitBody(roadmap.content).summary || undefined;
   return {
     title: roadmap.title,
-    description: splitBody(roadmap.content).summary || undefined,
+    description,
     alternates: { canonical: "/roadmaps/" + roadmap.slug },
+    openGraph: { type: "website", url: `${SITE}/roadmaps/${roadmap.slug}`, title: roadmap.title, description: description, siteName: "Bookchaowalit", ...socialCard(SITE).openGraph },
+    twitter: { ...socialCard(SITE).twitter, title: roadmap.title, description: description },
   };
 }
 

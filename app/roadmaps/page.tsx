@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { IndexView } from "@/components/roadmap-views";
+import { socialCard } from "../../lib/social-card";
+import { IndexView, SITE } from "@/components/roadmap-views";
 import { getAllRoadmaps } from "@/lib/mdx";
 
 export const metadata: Metadata = {
   title: "All roadmaps",
   description: "Search every career learning roadmap by stage, prerequisite or level.",
   alternates: { canonical: "/roadmaps" },
+  openGraph: { type: "website", url: `${SITE}/roadmaps`, title: "All roadmaps", description: "Search every career learning roadmap by stage, prerequisite or level.", siteName: "Bookchaowalit", ...socialCard(SITE).openGraph },
+  twitter: { ...socialCard(SITE).twitter, title: "All roadmaps", description: "Search every career learning roadmap by stage, prerequisite or level." },
 };
 
 type Search = { q?: string | string[]; level?: string | string[] };

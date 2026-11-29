@@ -4,7 +4,7 @@ Three authored career learning roadmaps (Product Manager, Web Developer, Data Sc
 and items with prerequisites, a short description and a marked-progress figure. The content lives in
 `content/roadmaps/*.mdx` (YAML front matter plus a short Markdown body) and is prebuilt into static pages.
 
-Live: https://roadmaps.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://roadmaps.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does not do
 

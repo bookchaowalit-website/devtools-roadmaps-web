@@ -33,11 +33,9 @@ A portfolio visitor who wants a calm, printable-feeling overview of a learning r
 ## Live URL and deploy state
 
 - Live: https://roadmaps.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-roadmaps-frontend` is deployed only by CLI. The last production deploy is the
-  CVE patch (2026-10-23 12:19, CLI, commit 7ec6537). Its Git link names the old repository
-  (`bookchaowalit/bookchaowalit-roadmaps-frontend`), so a push to `main` does not deploy: the L2 commits (real MCP
-  tools, rendered descriptions, Sentry) stay undeployed until the owner reconnects Vercel Git to this repository
-  (owner action D9). Until then the live `/api/mcp` still answers the old template's sample entry.
+- The Vercel project `bookchaowalit-roadmaps-frontend` is Git-linked to this repository with production branch `main`,
+  so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). On that date production was d62a22b via Vercel
+  Git; main HEAD e19694a is ahead only by docs/ commits. CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `devtools-roadmaps-web`, org `personal-yu0`).
 
 ## Boundaries
